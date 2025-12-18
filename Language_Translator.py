@@ -23,7 +23,26 @@ yoruba_dictionary  = {
 }
 
 igbo_dictionary = {
-    
+    "hello": "kedu",  
+    "Thank you": "Imena",
+    "sorry": "Ndo",
+    "water": "Mniri",
+    "Goodbye": "Ka omesia",
+    "food": "Nri",
+    "House": "Ulo",
+    "Please": "Biko",
+    "Family": "Ezinuio",
+    "Mother": "Nne",
+    "Father": "Nna",
+    "Child": "Nwa",
+    "Friend": "Enyi",
+    "Day": "Ubochi",
+    "Night": "Abali",
+    "One": "Otu",
+    "Two": "Abuo",
+    "Good": "Oma",
+    "Yes": "Ee",
+    "Love": "Ihunaya"
    
 }
 
@@ -52,7 +71,25 @@ zulu_dictionary = {
 }
 
 hausa_dictionary = {
-   
+    "hello": "Sannu",
+    "bye": "Sai anjima",
+    "good morning": "Ina kwana",
+    "good evening": "Barka da yamma",
+    "welcome": "Maraba",
+    "thank you": "Nagode",
+    "food": "Abinci",
+    "how are you": "Yaya kake?",
+    "come": "Zo",
+    "go": "Tafi",
+    "father": "Uba",
+    "mother": "Uwa",
+    "boy": "Yaro",
+    "girl": "Yarinya",
+    "money": "Kudi",
+    "what is your name": "Menene sunanka?",
+    "brother": "Dan'uwa",
+    "sister": "Yar'uwa",
+    "school": "Makaranta",
 }
 
 igala_dictionary = {
@@ -78,32 +115,32 @@ igala_dictionary = {
     "school" : "chubulu",
 }
 
+dictionaries = {
+    "yoruba": yoruba_dictionary,
+    "igbo": igbo_dictionary,
+    "zulu": zulu_dictionary,
+    "hausa": hausa_dictionary,
+    "igala": igala_dictionary,
+}
+
 print("LANGUAGE TRANSLATOR")
 print()
 print("select language you want to translate among : Yoruba, Igbo, Zulu, Hausa, Igala")
-print() 
-language = input("INPUT LANGUAGE HERE : ")
 print()
-if language == "Yoruba".lower().upper():
-   translation = input("Input yoruba word or phrase : ").lower().upper()
-   print(yoruba_dictionary[translation])
-
-elif language == "Igbo".lower().upper():
-    translation = input("Input igbo word or phrase : ").lower().upper()
-    print(igbo_dictionary[translation])
-
-elif language == "Zulu".lower().upper():
-    translation = input("Input zulu word or phrase :").lower().upper()
-    print(zulu_dictionary[translation])
-
-elif language == "Hausa".lower().upper():
-    translation = input("Input hausa word or phrase :").lower().upper()
-    print(hausa_dictionary[translation])
-
-elif language == "Igala".lower().upper():
-    translation = input("Input igala word or phrase :").lower().upper()
-    print(igala_dictionary[translation])
-
-else:
+while True:
+    language = input("INPUT LANGUAGE HERE : ").lower()
     print()
-    
+
+    if language in dictionaries:
+        if not dictionaries[language]:
+            print(f"The {language.capitalize()} dictionary is empty.")
+        else:
+            translation = input(f"Input {language} word or phrase: ").lower()
+            if translation in dictionaries[language]:
+                print(dictionaries[language][translation])
+            else:
+                print("THIS WORD NOT AVAILABLE")
+    else:
+        print("LANGUAGE NOT AVAILABLE")
+
+        print()
